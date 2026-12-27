@@ -1,0 +1,1002 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101a">
+  <title>Create Account | Dark Demo</title>
+
+  <style>
+    /* 1. GLOBAL SETTINGS */
+
+    :root {
+      --background: #10101a;
+      --card: #191927;
+      --input: #222234;
+      --purple: #9875ff;
+      --purple-light: #b49aff;
+      --text: #f5f3ff;
+      --muted: #a09db5;
+      --border: #343349;
+      --green: #55d6a0;
+      --red: #ff7185;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      padding: 25px 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+
+      background:
+        radial-gradient(
+          circle at 15% 15%,
+          rgba(115, 76, 210, .16),
+          transparent 35%
+        ),
+        radial-gradient(
+          circle at 85% 85%,
+          rgba(85, 55, 160, .12),
+          transparent 35%
+        ),
+        var(--background);
+    }
+
+    /* 2. SIGN-UP CARD */
+
+    .signup-card {
+      width: 100%;
+      max-width: 440px;
+      padding: 35px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 20px 70px rgba(0, 0, 0, .35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 27px;
+    }
+
+    .brand-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #a98aff, #6744d8);
+      box-shadow: 0 5px 20px rgba(152, 117, 255, .25);
+    }
+
+    .brand-name {
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: .5px;
+    }
+
+    .brand-name span {
+      color: var(--purple-light);
+    }
+
+    h1 {
+      margin-bottom: 9px;
+      font-size: 29px;
+      letter-spacing: -.8px;
+    }
+
+    .subtitle {
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* 3. INPUT FIELDS */
+
+    .field {
+      margin-bottom: 19px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 9px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      height: 49px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      background: var(--input);
+      color: var(--text);
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    input::placeholder {
+      color: #77758d;
+    }
+
+    input:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(152, 117, 255, .12);
+    }
+
+    input.valid {
+      border-color: var(--green);
+    }
+
+    input.invalid {
+      border-color: var(--red);
+    }
+
+    .password-input {
+      padding-right: 70px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--purple-light);
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .field-message {
+      margin-top: 7px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+      min-height: 0;
+    }
+
+    .field-message.error {
+      color: var(--red);
+    }
+
+    .field-message.good {
+      color: var(--green);
+    }
+
+    /* 4. PASSWORD STRENGTH */
+
+    .strength-section {
+      margin-top: 11px;
+    }
+
+    .strength-bars {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .strength-bar {
+      height: 5px;
+      flex: 1;
+      border-radius: 10px;
+      background: #39374b;
+      transition: background .2s;
+    }
+
+    .strength-label {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* 5. SUBMIT BUTTON */
+
+    .submit-button {
+      width: 100%;
+      height: 51px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 11px;
+      color: white;
+      background: linear-gradient(135deg, #a487ff, #704ce0);
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 7px 20px rgba(112, 76, 224, .2);
+      transition: .2s;
+    }
+
+    .submit-button:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+    }
+
+    .submit-button:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--purple-light);
+      outline-offset: 3px;
+    }
+
+    .demo-note {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* 6. SUCCESS SCREEN */
+
+    .success-screen {
+      display: none;
+      text-align: center;
+      padding: 15px 0 5px;
+    }
+
+    .success-screen.show {
+      display: block;
+    }
+
+    .success-icon {
+      width: 75px;
+      height: 75px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      background: rgba(85, 214, 160, .12);
+      color: var(--green);
+      border: 1px solid rgba(85, 214, 160, .3);
+      font-size: 35px;
+    }
+
+    .success-screen h2 {
+      margin-bottom: 12px;
+      font-size: 25px;
+    }
+
+    .success-screen p {
+      margin-bottom: 23px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .success-screen strong {
+      color: var(--purple-light);
+    }
+
+    .again-button {
+      width: 100%;
+      height: 48px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--input);
+      color: var(--text);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* 7. MOBILE RESPONSIVENESS */
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px 12px;
+        align-items: center;
+      }
+
+      .signup-card {
+        padding: 27px 21px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="signup-card">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+      <div class="brand-icon">✦</div>
+
+      <div class="brand-name">
+        Dark<span>Space.</span>
+      </div>
+    </div>
+
+
+    <!-- SIGN-UP FORM -->
+
+    <div id="formSection">
+
+      <h1>Create account</h1>
+
+      <p class="subtitle">
+        Start your journey with us. Enter your details below.
+      </p>
+
+      <form id="signupForm" novalidate>
+
+        <!-- FULL NAME -->
+
+        <div class="field">
+
+          <label for="fullName">Full name</label>
+
+          <input
+            type="text"
+            id="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+
+          <p class="field-message" id="nameMessage"></p>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="field">
+
+          <label for="email">Email address</label>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="example@email.com"
+            autocomplete="email"
+            required
+          >
+
+          <p class="field-message" id="emailMessage"></p>
+
+        </div>
+
+
+        <!-- PASSWORD -->
+
+        <div class="field">
+
+          <label for="password">Password</label>
+
+          <div class="input-wrap">
+
+            <input
+              type="password"
+              id="password"
+              class="password-input"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+
+          </div>
+
+          <div class="strength-section">
+
+            <div class="strength-bars">
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+              <div class="strength-bar"></div>
+            </div>
+
+            <p class="strength-label" id="strengthLabel">
+              Password strength
+            </p>
+
+          </div>
+
+          <p class="field-message" id="passwordMessage"></p>
+
+        </div>
+
+
+        <!-- CONFIRM PASSWORD -->
+
+        <div class="field">
+
+          <label for="confirmPassword">Confirm password</label>
+
+          <div class="input-wrap">
+
+            <input
+              type="password"
+              id="confirmPassword"
+              class="password-input"
+              placeholder="Enter password again"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+
+          </div>
+
+          <p class="field-message" id="confirmMessage"></p>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <button type="submit" class="submit-button">
+          Create account →
+        </button>
+
+      </form>
+
+      <p class="demo-note">
+        Demo project · No account is created and no details are saved.
+      </p>
+
+    </div>
+
+
+    <!-- SUCCESS SCREEN -->
+
+    <section
+      class="success-screen"
+      id="successScreen"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+
+      <div class="success-icon">✓</div>
+
+      <h2>You're all set!</h2>
+
+      <p id="successText">
+        Your demo registration was successful.
+      </p>
+
+      <button
+        type="button"
+        class="again-button"
+        id="againButton"
+      >
+        Back to sign up
+      </button>
+
+      <p class="demo-note">
+        This was a demonstration only.
+      </p>
+
+    </section>
+
+  </main>
+
+
+  <script>
+
+    // 1. SELECT HTML ELEMENTS
+
+    const form = document.getElementById("signupForm");
+
+    const fullName = document.getElementById("fullName");
+
+    const email = document.getElementById("email");
+
+    const password = document.getElementById("password");
+
+    const confirmPassword =
+      document.getElementById("confirmPassword");
+
+    const formSection =
+      document.getElementById("formSection");
+
+    const successScreen =
+      document.getElementById("successScreen");
+
+    const successText =
+      document.getElementById("successText");
+
+    const strengthLabel =
+      document.getElementById("strengthLabel");
+
+    const strengthBars =
+      document.querySelectorAll(".strength-bar");
+
+
+    // 2. VALIDATION HELPER
+
+    function setMessage(input, messageElement, message, status) {
+
+      messageElement.textContent = message;
+
+      messageElement.className = "field-message";
+
+      input.classList.remove("valid", "invalid");
+
+      if (status === "error") {
+
+        input.classList.add("invalid");
+        messageElement.classList.add("error");
+
+      } else if (status === "good") {
+
+        input.classList.add("valid");
+        messageElement.classList.add("good");
+
+      }
+
+    }
+
+
+    // 3. VALIDATE NAME
+
+    function validateName() {
+
+      const value = fullName.value.trim();
+
+      const message = document.getElementById("nameMessage");
+
+      if (value.length < 2) {
+
+        setMessage(
+          fullName,
+          message,
+          "Please enter at least 2 characters.",
+          "error"
+        );
+
+        return false;
+
+      }
+
+      setMessage(
+        fullName,
+        message,
+        "Name looks good!",
+        "good"
+      );
+
+      return true;
+
+    }
+
+
+    // 4. VALIDATE EMAIL
+
+    function validateEmail() {
+
+      const value = email.value.trim();
+
+      const message = document.getElementById("emailMessage");
+
+      if (!value || !email.validity.valid) {
+
+        setMessage(
+          email,
+          message,
+          "Please enter a valid email address.",
+          "error"
+        );
+
+        return false;
+
+      }
+
+      setMessage(
+        email,
+        message,
+        "Email looks good!",
+        "good"
+      );
+
+      return true;
+
+    }
+
+
+    // 5. PASSWORD STRENGTH
+
+    function checkPasswordStrength() {
+
+      const value = password.value;
+
+      let score = 0;
+
+      if (value.length >= 8) score++;
+
+      if (/[A-Z]/.test(value)) score++;
+
+      if (/[a-z]/.test(value)) score++;
+
+      if (/[0-9]/.test(value)) score++;
+
+      if (/[^A-Za-z0-9]/.test(value)) score++;
+
+
+      // Determine strength level
+
+      let strength = "Too short";
+
+      let activeBars = 0;
+
+      if (value.length > 0 && value.length < 8) {
+
+        strength = "Too short";
+        activeBars = 1;
+
+      } else if (value.length >= 8 && score <= 2) {
+
+        strength = "Weak";
+        activeBars = 1;
+
+      } else if (score === 3) {
+
+        strength = "Medium";
+        activeBars = 2;
+
+      } else if (score === 4) {
+
+        strength = "Strong";
+        activeBars = 3;
+
+      } else if (score === 5) {
+
+        strength = "Very strong";
+        activeBars = 4;
+
+      }
+
+      if (value.length === 0) {
+        strength = "Password strength";
+        activeBars = 0;
+      }
+
+
+      strengthLabel.textContent = strength;
+
+      strengthBars.forEach((bar, index) => {
+
+        bar.style.background =
+          index < activeBars
+            ? (
+                activeBars <= 1 ? "#ff7185" :
+                activeBars <= 2 ? "#e8b65b" :
+                activeBars === 3 ? "#65b7e8" :
+                "#55d6a0"
+              )
+            : "#39374b";
+
+      });
+
+    }
+
+
+    // 6. VALIDATE PASSWORD
+
+    function validatePassword() {
+
+      const message =
+        document.getElementById("passwordMessage");
+
+      if (password.value.length < 8) {
+
+        setMessage(
+          password,
+          message,
+          "Use at least 8 characters.",
+          "error"
+        );
+
+        return false;
+
+      }
+
+      setMessage(
+        password,
+        message,
+        "Password length is acceptable.",
+        "good"
+      );
+
+      return true;
+
+    }
+
+
+    // 7. CONFIRM PASSWORD
+
+    function validateConfirmPassword() {
+
+      const message =
+        document.getElementById("confirmMessage");
+
+      if (!confirmPassword.value) {
+
+        setMessage(
+          confirmPassword,
+          message,
+          "Please confirm your password.",
+          "error"
+        );
+
+        return false;
+
+      }
+
+      if (confirmPassword.value !== password.value) {
+
+        setMessage(
+          confirmPassword,
+          message,
+          "Passwords do not match.",
+          "error"
+        );
+
+        return false;
+
+      }
+
+      setMessage(
+        confirmPassword,
+        message,
+        "Passwords match!",
+        "good"
+      );
+
+      return true;
+
+    }
+
+
+    // 8. SHOW AND HIDE PASSWORD
+
+    document.querySelectorAll(".toggle-password")
+      .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+          const target =
+            document.getElementById(button.dataset.target);
+
+          const shouldShow = target.type === "password";
+
+          target.type = shouldShow ? "text" : "password";
+
+          button.textContent = shouldShow ? "Hide" : "Show";
+
+          button.setAttribute(
+            "aria-pressed",
+            String(shouldShow)
+          );
+
+        });
+
+      });
+
+
+    // 9. LIVE VALIDATION
+
+    fullName.addEventListener("input", () => {
+
+      if (fullName.classList.contains("invalid") ||
+          fullName.classList.contains("valid")) {
+        validateName();
+      }
+
+    });
+
+    fullName.addEventListener("blur", validateName);
+
+
+    email.addEventListener("input", () => {
+
+      if (email.classList.contains("invalid") ||
+          email.classList.contains("valid")) {
+        validateEmail();
+      }
+
+    });
+
+    email.addEventListener("blur", validateEmail);
+
+
+    password.addEventListener("input", () => {
+
+      checkPasswordStrength();
+
+      if (password.classList.contains("invalid") ||
+          password.classList.contains("valid")) {
+        validatePassword();
+      }
+
+      if (confirmPassword.value) {
+        validateConfirmPassword();
+      }
+
+    });
+
+    password.addEventListener("blur", () => {
+
+      if (password.value) validatePassword();
+
+    });
+
+
+    confirmPassword.addEventListener("input", () => {
+
+      if (confirmPassword.value) {
+        validateConfirmPassword();
+      } else {
+        confirmPassword.classList.remove("valid", "invalid");
+        document.getElementById("confirmMessage").textContent = "";
+      }
+
+    });
+
+    confirmPassword.addEventListener(
+      "blur",
+      validateConfirmPassword
+    );
+
+
+    // 10. SUBMIT FORM
+
+    form.addEventListener("submit", event => {
+
+      event.preventDefault();
+
+      const nameOK = validateName();
+
+      const emailOK = validateEmail();
+
+      const passwordOK = validatePassword();
+
+      const confirmOK = validateConfirmPassword();
+
+
+      // Check all validation results
+
+      if (!nameOK || !emailOK || !passwordOK || !confirmOK) {
+
+        const firstInvalid =
+          form.querySelector(".invalid");
+
+        if (firstInvalid) firstInvalid.focus();
+
+        return;
+
+      }
+
+
+      // Show success screen
+
+      const name = fullName.value.trim();
+
+      successText.textContent =
+        `Congratulations, ${name}! Your demonstration registration was successful. No account was created and your information was not saved.`;
+
+      formSection.style.display = "none";
+
+      successScreen.classList.add("show");
+
+    });
+
+
+    // 11. START AGAIN BUTTON
+
+    document.getElementById("againButton")
+      .addEventListener("click", () => {
+
+        form.reset();
+
+        formSection.style.display = "block";
+
+        successScreen.classList.remove("show");
+
+
+        // Clear input styles
+
+        [fullName, email, password, confirmPassword]
+          .forEach(input => {
+
+            input.classList.remove("valid", "invalid");
+
+          });
+
+
+        // Clear messages
+
+        document.querySelectorAll(".field-message")
+          .forEach(message => {
+
+            message.textContent = "";
+
+          });
+
+
+        // Reset strength indicator
+
+        strengthLabel.textContent = "Password strength";
+
+        strengthBars.forEach(bar => {
+
+          bar.style.background = "#39374b";
+
+        });
+
+
+        // Reset password visibility
+
+        document.querySelectorAll(".toggle-password")
+          .forEach(button => {
+
+            button.textContent = "Show";
+
+            button.setAttribute("aria-pressed", "false");
+
+          });
+
+        password.type = "password";
+
+        confirmPassword.type = "password";
+
+        fullName.focus();
+
+      });
+
+  </script>
+
+</body>
+</html>
